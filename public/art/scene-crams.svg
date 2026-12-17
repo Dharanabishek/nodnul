@@ -1,0 +1,57 @@
+<svg id="scene-crams" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="CRAMS channel analytics card with upward trend and signal icon">
+  <style>
+    :root, svg {
+      --c-purple: #4C2365;
+      --c-amber: #F2A33A;
+      --c-lavender: #F6F1FA;
+      --c-ink: #1B1B22;
+      --c-muted: #6B6B78;
+      --c-white: #FFFFFF;
+    }
+  </style>
+
+  <!-- TODO: Adjust card position if CRAMS section copy layout changes -->
+  <!-- Clean background (left half kept open for headline text) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="var(--c-white)" />
+  <circle cx="1420" cy="540" r="380" fill="var(--c-lavender)" />
+
+  <!-- Simple dashboard card on the right half -->
+  <g id="crams-card">
+    <rect x="1030" y="230" width="760" height="600" rx="36" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="8" />
+    <!-- Top bar -->
+    <rect x="1030" y="230" width="760" height="92" rx="36" fill="var(--c-lavender)" />
+    <rect x="1030" y="286" width="760" height="36" fill="var(--c-lavender)" />
+    <circle cx="1088" cy="276" r="12" fill="var(--c-purple)" />
+    <circle cx="1126" cy="276" r="12" fill="var(--c-amber)" />
+    <circle cx="1164" cy="276" r="12" fill="var(--c-muted)" />
+
+    <!-- Abstract title placeholder bars (no real UI text) -->
+    <rect x="1090" y="366" width="220" height="24" rx="12" fill="var(--c-ink)" />
+    <rect x="1090" y="406" width="140" height="14" rx="7" fill="var(--c-muted)" />
+
+    <!-- Signal icon (top right of card) -->
+    <g id="crams-signal">
+      <circle cx="1690" cy="402" r="14" fill="var(--c-amber)" />
+      <path d="M 1662 374 A 40 40 0 0 1 1718 374" fill="none" stroke="var(--c-purple)" stroke-width="10" stroke-linecap="round" />
+      <path d="M 1640 352 A 70 70 0 0 1 1740 352" fill="none" stroke="var(--c-amber)" stroke-width="10" stroke-linecap="round" />
+    </g>
+
+    <!-- Chart area -->
+    <rect x="1090" y="460" width="640" height="290" rx="22" fill="var(--c-lavender)" />
+    <!-- Grid lines as simple paths -->
+    <path d="M 1130 535 L 1690 535 M 1130 610 L 1690 610 M 1130 685 L 1690 685" stroke="var(--c-white)" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Upward trend line -->
+    <path d="M 1140 690 L 1265 645 L 1385 660 L 1525 560 L 1665 495" fill="none" stroke="var(--c-purple)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="1140" cy="690" r="12" fill="var(--c-purple)" />
+    <circle cx="1265" cy="645" r="12" fill="var(--c-purple)" />
+    <circle cx="1385" cy="660" r="12" fill="var(--c-purple)" />
+    <circle cx="1525" cy="560" r="12" fill="var(--c-purple)" />
+    <circle cx="1665" cy="495" r="16" fill="var(--c-amber)" />
+
+    <!-- Verdict pill bars at bottom -->
+    <rect x="1090" y="776" width="160" height="22" rx="11" fill="var(--c-amber)" />
+    <rect x="1272" y="776" width="120" height="22" rx="11" fill="var(--c-purple)" />
+    <rect x="1414" y="776" width="100" height="22" rx="11" fill="var(--c-muted)" />
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<!-- TODO: Replace placeholder logo with final brand SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36" width="160" height="36" fill="none" role="img" aria-label="Nodnul logo">
+  <rect x="2" y="4" width="28" height="28" rx="7" fill="#4C2365" />
+  <path d="M10 24V12h3.2l5.6 7.4V12H22v12h-3.2l-5.6-7.4V24H10Z" fill="#FFFFFF" />
+  <text x="38" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#171717">
+    Nodnul
+  </text>
+</svg>

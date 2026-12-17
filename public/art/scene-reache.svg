@@ -1,0 +1,48 @@
+<svg id="scene-reache" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Locked door with amber keyhole and envelope shapes">
+  <style>
+    :root, svg {
+      --c-purple: #4C2365;
+      --c-amber: #F2A33A;
+      --c-lavender: #F6F1FA;
+      --c-ink: #1B1B22;
+      --c-muted: #6B6B78;
+      --c-white: #FFFFFF;
+    }
+  </style>
+
+  <!-- TODO: Adjust door/envelopes if Reache section copy layout changes -->
+  <!-- Light lavender backdrop (left half kept open for headline text) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="var(--c-lavender)" />
+  <rect x="0" y="880" width="1920" height="200" fill="var(--c-white)" />
+
+  <!-- Locked door on the right half -->
+  <g id="reache-door">
+    <!-- Door frame -->
+    <rect x="1240" y="180" width="380" height="700" rx="28" fill="var(--c-ink)" />
+    <!-- Door leaf -->
+    <rect x="1272" y="212" width="316" height="668" rx="18" fill="var(--c-purple)" />
+    <!-- Upper & lower door panels -->
+    <rect x="1312" y="256" width="236" height="210" rx="14" fill="var(--c-white)" />
+    <rect x="1312" y="610" width="236" height="210" rx="14" fill="var(--c-white)" />
+    <!-- Amber keyhole plate & keyhole -->
+    <circle cx="1526" cy="540" r="34" fill="var(--c-amber)" />
+    <circle cx="1526" cy="532" r="10" fill="var(--c-ink)" />
+    <path d="M 1519 536 L 1533 536 L 1537 560 L 1515 560 Z" fill="var(--c-ink)" />
+  </g>
+
+  <!-- Floating envelope shapes around the door -->
+  <g id="reache-envelope-1">
+    <rect x="1030" y="340" width="170" height="116" rx="16" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="7" />
+    <path d="M 1038 352 L 1115 412 L 1192 352" fill="none" stroke="var(--c-amber)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g id="reache-envelope-2">
+    <rect x="1655" y="270" width="160" height="110" rx="16" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="7" />
+    <path d="M 1663 282 L 1735 338 L 1807 282" fill="none" stroke="var(--c-purple)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g id="reache-envelope-3">
+    <rect x="1645" y="620" width="180" height="122" rx="16" fill="var(--c-amber)" />
+    <path d="M 1656 634 L 1735 696 L 1814 634" fill="none" stroke="var(--c-white)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg id="scene-services" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Workbench with website, mobile app, and automation icons">
+  <style>
+    :root, svg {
+      --c-purple: #4C2365;
+      --c-amber: #F2A33A;
+      --c-lavender: #F6F1FA;
+      --c-ink: #1B1B22;
+      --c-muted: #6B6B78;
+      --c-white: #FFFFFF;
+    }
+  </style>
+
+  <!-- TODO: Adjust workbench layout if Services section copy layout changes -->
+  <!-- Clean white background (left half kept open for headline text) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="var(--c-white)" />
+  <rect x="980" y="160" width="820" height="620" rx="48" fill="var(--c-lavender)" />
+
+  <!-- Workbench on the right half -->
+  <g id="services-workbench">
+    <rect x="960" y="720" width="860" height="44" rx="22" fill="var(--c-purple)" />
+    <rect x="1030" y="764" width="38" height="220" rx="16" fill="var(--c-ink)" />
+    <rect x="1712" y="764" width="38" height="220" rx="16" fill="var(--c-ink)" />
+    <rect x="1068" y="885" width="644" height="24" rx="12" fill="var(--c-muted)" />
+  </g>
+
+  <!-- Icon 1: Website (browser window) -->
+  <g id="services-icon-website">
+    <rect x="1025" y="470" width="230" height="250" rx="24" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="7" />
+    <rect x="1025" y="470" width="230" height="54" rx="24" fill="var(--c-purple)" />
+    <rect x="1025" y="502" width="230" height="22" fill="var(--c-purple)" />
+    <circle cx="1058" cy="497" r="7" fill="var(--c-amber)" />
+    <circle cx="1082" cy="497" r="7" fill="var(--c-white)" />
+    <rect x="1055" y="554" width="170" height="58" rx="12" fill="var(--c-lavender)" />
+    <rect x="1055" y="630" width="76" height="58" rx="12" fill="var(--c-amber)" />
+    <rect x="1149" y="630" width="76" height="58" rx="12" fill="var(--c-muted)" />
+  </g>
+
+  <!-- Icon 2: Mobile App (phone frame) -->
+  <g id="services-icon-app">
+    <rect x="1315" y="400" width="165" height="320" rx="28" fill="var(--c-ink)" />
+    <rect x="1333" y="430" width="129" height="244" rx="16" fill="var(--c-white)" />
+    <rect x="1376" y="412" width="44" height="8" rx="4" fill="var(--c-muted)" />
+    <circle cx="1398" cy="696" r="11" fill="var(--c-muted)" />
+    <rect x="1353" y="454" width="89" height="66" rx="12" fill="var(--c-amber)" />
+    <rect x="1353" y="538" width="89" height="18" rx="9" fill="var(--c-purple)" />
+    <rect x="1353" y="572" width="64" height="18" rx="9" fill="var(--c-lavender)" />
+    <rect x="1353" y="610" width="89" height="40" rx="12" fill="var(--c-lavender)" />
+  </g>
+
+  <!-- Icon 3: Automation (connected workflow nodes + gear) -->
+  <g id="services-icon-automation">
+    <rect x="1540" y="470" width="225" height="250" rx="24" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="7" />
+    <!-- Connector path -->
+    <path d="M 1605 550 L 1700 550 L 1700 640 L 1605 640" fill="none" stroke="var(--c-purple)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Workflow nodes -->
+    <circle cx="1605" cy="550" r="24" fill="var(--c-amber)" />
+    <circle cx="1700" cy="550" r="20" fill="var(--c-purple)" />
+    <circle cx="1700" cy="640" r="20" fill="var(--c-purple)" />
+    <circle cx="1605" cy="640" r="24" fill="var(--c-ink)" />
+    <circle cx="1605" cy="640" r="9" fill="var(--c-white)" />
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg id="scene-contact" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Desk with a contact card and a small envelope">
+  <style>
+    :root, svg {
+      --c-purple: #4C2365;
+      --c-amber: #F2A33A;
+      --c-lavender: #F6F1FA;
+      --c-ink: #1B1B22;
+      --c-muted: #6B6B78;
+      --c-white: #FFFFFF;
+    }
+  </style>
+
+  <!-- TODO: Adjust desk layout if Contact section copy layout changes -->
+  <!-- Soft lavender backdrop (left half kept open for headline text) -->
+  <rect x="0" y="0" width="1920" height="1080" fill="var(--c-lavender)" />
+  <circle cx="1430" cy="480" r="330" fill="var(--c-white)" />
+
+  <!-- Desk on the right half -->
+  <g id="contact-desk">
+    <rect x="980" y="690" width="840" height="44" rx="22" fill="var(--c-purple)" />
+    <rect x="1050" y="734" width="38" height="240" rx="16" fill="var(--c-ink)" />
+    <rect x="1712" y="734" width="38" height="240" rx="16" fill="var(--c-ink)" />
+    <rect x="1088" y="734" width="624" height="58" rx="12" fill="var(--c-muted)" />
+  </g>
+
+  <!-- Contact card resting on desk -->
+  <g id="contact-card">
+    <rect x="1080" y="470" width="360" height="220" rx="24" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="8" />
+    <circle cx="1160" cy="548" r="34" fill="var(--c-amber)" />
+    <rect x="1220" y="524" width="170" height="22" rx="11" fill="var(--c-ink)" />
+    <rect x="1220" y="562" width="125" height="16" rx="8" fill="var(--c-muted)" />
+    <rect x="1126" y="620" width="264" height="18" rx="9" fill="var(--c-lavender)" />
+  </g>
+
+  <!-- Small envelope next to the card -->
+  <g id="contact-envelope">
+    <rect x="1495" y="535" width="240" height="155" rx="20" fill="var(--c-amber)" />
+    <path d="M 1510 554 L 1615 632 L 1720 554" fill="none" stroke="var(--c-white)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="1615" cy="632" r="12" fill="var(--c-purple)" />
+  </g>
+</svg>
