@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge, Card, Section } from "@/components/ui";
-import { legalContent } from "@/content/legal";
+import { legalContent } from "@/content/site";
 
 const { privacy } = legalContent;
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <Section spacing="lg">
-      {/* TODO: Replace draft privacy copy in src/content/legal.ts after legal review */}
+      {/* TODO: Replace draft privacy copy in src/content/site.ts after legal review */}
       <div className="mx-auto max-w-3xl space-y-8">
         <div className="space-y-4 border-b border-border pb-6">
           <Badge variant="outline">{legalContent.draftBadge}</Badge>

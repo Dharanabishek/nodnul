@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Card, Section } from "@/components/ui";
-import { blogContent } from "@/content/blog";
+import { blogContent } from "@/content/site";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {

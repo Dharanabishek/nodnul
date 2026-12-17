@@ -2,8 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
-import { contactContent } from "@/content/contact";
-import { productsContent } from "@/content/products";
+import { contactContent, productsContent } from "@/content/site";
 
 const { waitlist } = productsContent.reache;
 const { waitlistForm } = contactContent;
@@ -93,10 +92,7 @@ export function WaitlistForm() {
           disabled={isSubmitting}
           className="mt-0.5 h-4 w-4 rounded border-border-strong text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
-        <span>
-          I agree to receive early-access updates about Reache (you can unsubscribe
-          anytime).
-        </span>
+        <span>{waitlist.consentLabel}</span>
       </label>
 
       {/* Honeypot field hidden from human users */}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Suspense, type ComponentPropsWithoutRef } from "react";
 import { Button, Card, Section } from "@/components/ui";
-import { blogContent } from "@/content/blog";
+import { blogContent } from "@/content/site";
 import { formatPostDate, getAllPosts, getPostBySlug } from "@/lib/blog";
 
 interface BlogPostPageProps {
@@ -95,11 +95,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return {
-    title: `${post.title} — Nodnul`,
+    title: post.title,
     description: post.description,
     openGraph: {
       type: "article",
-      title: `${post.title} — Nodnul`,
+      title: `${post.title} | NodNul`,
       description: post.description,
     },
   };

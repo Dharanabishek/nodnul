@@ -1,8 +1,9 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button, Input, Select, Textarea } from "@/components/ui";
-import { contactContent } from "@/content/contact";
+import { contactContent } from "@/content/site";
 
 const { form } = contactContent;
 
@@ -12,14 +13,25 @@ type SubmitStatus =
   | { state: "success"; message: string }
   | { state: "error"; message: string };
 
+function resolveInitialTopic(rawTopic: string | null): string {
+  if (!rawTopic) return "";
+  const match = form.needOptions.find(
+    (option) => option.value === rawTopic.toLowerCase()
+  );
+  return match ? match.value : "";
+}
+
 /**
  * Contact form wired to POST /api/contact with `type: "contact"`,
- * honeypot field, and explicit loading/success/error states.
+ * `?topic=` preselection, honeypot field, and explicit loading/success/error states.
  */
 export function ContactForm() {
+  const searchParams = useSearchParams();
+  const initialTopic = resolveInitialTopic(searchParams.get("topic"));
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [need, setNeed] = useState("");
+  const [need, setNeed] = useState(initialTopic);
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<SubmitStatus>({ state: "idle" });
@@ -27,6 +39,11 @@ export function ContactForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus({ state: "submitting" });
+
+    const selectedOption = form.needOptions.find(
+      (option) => option.value === need
+    );
+    const apiNeed = selectedOption?.apiNeed ?? "Other";
 
     try {
       const response = await fetch("/api/contact", {
@@ -36,7 +53,7 @@ export function ContactForm() {
           type: "contact",
           name,
           email,
-          need,
+          need: apiNeed,
           message,
           website,
         }),
@@ -99,7 +116,7 @@ export function ContactForm() {
         required
         label={form.needLabel}
         placeholder={form.needPlaceholder}
-        options={[...form.needOptions]}
+        options={form.needOptions.map(({ label, value }) => ({ label, value }))}
         value={need}
         onChange={(e) => setNeed(e.target.value)}
         disabled={isSubmitting}

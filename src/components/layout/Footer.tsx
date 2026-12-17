@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/ui";
 import { siteContent } from "@/content/site";
 
 const FOOTER_LINK_CLASSES =
   "rounded-sm text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
- * Global site footer with navigation, placeholder contact email, legal links, and copyright.
+ * Global site footer with navigation, product links, location, optional contact email,
+ * legal links, and copyright.
  */
 export function Footer() {
+  const { footer, brand, nav, a11y } = siteContent;
+  const hasContactEmail = footer.contactEmail.trim().length > 0;
+
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -15,20 +20,20 @@ export function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              className="inline-block rounded-sm text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              aria-label="Nodnul home"
+              className="inline-flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {siteContent.brand.name}
+              <BrandMark size="sm" />
             </Link>
-            <p className="max-w-sm text-sm text-muted">
-              {siteContent.brand.tagline}
-            </p>
+            <p className="max-w-sm text-sm text-muted">{brand.tagline}</p>
+            <p className="text-xs text-subtle">{footer.location}</p>
           </div>
 
           <nav
-            aria-label={siteContent.a11y.footerNavigation}
+            aria-label={a11y.footerNavigation}
             className="flex flex-col gap-2.5"
           >
-            {siteContent.nav.links.map((item) => (
+            {nav.links.map((item) => (
               <Link key={item.href} href={item.href} className={FOOTER_LINK_CLASSES}>
                 {item.label}
               </Link>
@@ -37,9 +42,9 @@ export function Footer() {
 
           <div className="flex flex-col gap-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-subtle">
-              {siteContent.footer.productsLabel}
+              {footer.productsLabel}
             </span>
-            {siteContent.footer.productLinks.map((item) =>
+            {footer.productLinks.map((item) =>
               item.external ? (
                 <a
                   key={item.href}
@@ -58,28 +63,32 @@ export function Footer() {
             )}
           </div>
 
-          <div className="flex flex-col gap-2.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-subtle">
-              {siteContent.footer.contactLabel}
-            </span>
-            {/* TODO: Replace placeholder contact email in src/content/site.ts */}
-            <a
-              href={`mailto:${siteContent.footer.contactEmail}`}
-              className={FOOTER_LINK_CLASSES}
-            >
-              {siteContent.footer.contactEmail}
-            </a>
-          </div>
+          {hasContactEmail ? (
+            <div className="flex flex-col gap-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-subtle">
+                {footer.contactLabel}
+              </span>
+              <a
+                href={`mailto:${footer.contactEmail}`}
+                className={FOOTER_LINK_CLASSES}
+              >
+                {footer.contactEmail}
+              </a>
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-subtle">{siteContent.footer.copyright}</p>
-          <div className="flex items-center gap-6">
-            {siteContent.footer.legalLinks.map((item) => (
+          <p className="text-xs text-subtle">{footer.copyright}</p>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            {footer.legalLinks.map((item) => (
               <Link key={item.href} href={item.href} className={FOOTER_LINK_CLASSES}>
                 {item.label}
               </Link>
             ))}
+            <span className="text-xs text-subtle">
+              ({footer.legalDraftNote})
+            </span>
           </div>
         </div>
       </div>

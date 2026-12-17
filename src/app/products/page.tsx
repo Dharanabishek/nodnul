@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge, Button, Card, Section } from "@/components/ui";
-import { productsContent } from "@/content/products";
+import { productsContent } from "@/content/site";
 
 const { overview } = productsContent;
 

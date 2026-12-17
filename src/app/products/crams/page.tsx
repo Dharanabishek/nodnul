@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Badge, Button, Card, Section } from "@/components/ui";
-import { productsContent } from "@/content/products";
+import { productsContent } from "@/content/site";
 
 const { crams } = productsContent;
 
@@ -26,13 +26,15 @@ export default function CramsPage() {
             {crams.tagline}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button href={crams.links.primary.href}>
-              {crams.links.primary.label}
+            <Button href={crams.primaryCta.href}>{crams.primaryCta.label}</Button>
+            <Button href={crams.links.demo.href} variant="outline">
+              {crams.links.demo.label}
             </Button>
-            <Button href={crams.links.contact.href} variant="outline">
-              {crams.links.contact.label}
+            <Button href={crams.links.login.href} variant="ghost">
+              {crams.links.login.label}
             </Button>
           </div>
+          <p className="text-xs text-subtle">{crams.links.demoNote}</p>
         </div>
       </Section>
 
@@ -50,10 +52,10 @@ export default function CramsPage() {
       <Section spacing="lg">
         <div className="space-y-8">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
-            {crams.loop.heading}
+            {crams.howItWorks.heading}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {crams.loop.steps.map((item) => (
+            {crams.howItWorks.steps.map((item) => (
               <Card key={item.step} className="space-y-2">
                 <span className="font-mono text-xs font-semibold text-primary">
                   {item.step}
@@ -66,6 +68,72 @@ export default function CramsPage() {
                 </p>
               </Card>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="muted" spacing="md">
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card className="space-y-4 md:col-span-2">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              {crams.whatYouCanDoToday.heading}
+            </h2>
+            <ul className="space-y-2.5 text-sm leading-relaxed text-foreground">
+              {crams.whatYouCanDoToday.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card variant="muted" className="space-y-3">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              {crams.notAvailableYet.heading}
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              {crams.notAvailableYet.body}
+            </p>
+          </Card>
+        </div>
+      </Section>
+
+      {/* TODO: Render screenshot gallery when image files are added to /public/screenshots and crams.screenshots in src/content/site.ts */}
+
+      <Section spacing="lg">
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              {crams.pricing.heading}
+            </h2>
+            <p className="text-sm text-muted">{crams.pricing.subtitle}</p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            {crams.pricing.plans.map((plan) => (
+              <Card key={plan.name} className="space-y-1.5">
+                <h3 className="text-base font-semibold text-foreground">
+                  {plan.name}
+                </h3>
+                <p className="text-2xl font-bold tracking-tight text-foreground">
+                  {plan.price}
+                </p>
+                {plan.period ? (
+                  <p className="text-xs text-subtle">{plan.period}</p>
+                ) : null}
+              </Card>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href={crams.pricing.cta.href} variant="outline">
+              {crams.pricing.cta.label}
+            </Button>
+            <p className="text-xs text-subtle">{crams.pricing.note}</p>
           </div>
         </div>
       </Section>

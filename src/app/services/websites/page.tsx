@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge, Button, Card, Section } from "@/components/ui";
-import { servicesContent } from "@/content/services";
+import { servicesContent } from "@/content/site";
 
 const service = servicesContent.details.websites;
 const { shared } = servicesContent;
@@ -27,88 +27,70 @@ export default function WebsitesServicePage() {
             {shared.backToServicesLabel}
           </Link>
           <div>
-            <Badge>{service.badge}</Badge>
+            <Badge variant={service.badgeVariant}>{service.badge}</Badge>
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {service.title}
           </h1>
-          <p className="text-lg leading-relaxed text-muted">{service.intro}</p>
+          <p className="text-lg leading-relaxed text-muted">
+            {service.whoItIsFor}
+          </p>
           <div className="pt-2">
-            <Button href={service.cta.buttonHref} size="lg">
-              {service.cta.buttonLabel}
+            <Button href={service.cta.href} size="lg">
+              {service.cta.label}
             </Button>
           </div>
         </div>
       </Section>
 
       <Section surface="muted" spacing="md">
-        <div className="grid gap-8 md:grid-cols-2">
-          <Card className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              {service.whoItsFor.heading}
+        <div className="grid gap-6 sm:grid-cols-3">
+          <Card className="space-y-1.5">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-subtle">
+              Stack
             </h2>
-            <p className="text-sm leading-relaxed text-muted">{service.whoItsFor.summary}</p>
-            <ul className="space-y-2.5 text-sm leading-relaxed text-foreground">
-              {service.whoItsFor.items.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm font-medium text-foreground">{service.stack}</p>
           </Card>
-
-          <Card className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              {service.whatWeDeliver.heading}
+          <Card className="space-y-1.5">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-subtle">
+              Typical delivery
             </h2>
-            <p className="text-sm leading-relaxed text-muted">{service.whatWeDeliver.summary}</p>
-            <ul className="space-y-2.5 text-sm leading-relaxed text-foreground">
-              {service.whatWeDeliver.items.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="text-sm font-medium text-foreground">
+              {service.delivery}
+            </p>
+          </Card>
+          <Card className="space-y-1.5">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-subtle">
+              Pricing
+            </h2>
+            <p className="text-sm font-medium text-foreground">
+              {service.pricing}
+            </p>
           </Card>
         </div>
       </Section>
 
       <Section spacing="md">
         <div className="space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              {service.process.heading}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted">{service.process.summary}</p>
-          </div>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            Process
+          </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {service.process.steps.map((step) => (
-              <Card key={step.stepNumber} variant="muted" className="space-y-2.5">
+            {service.process.map((step) => (
+              <Card key={step.step} variant="muted" className="space-y-2.5">
                 <span className="font-mono text-xs font-semibold text-primary">
-                  {step.stepNumber}
+                  {step.step}
                 </span>
-                <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{step.description}</p>
+                <h3 className="text-base font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted">
+                  {step.description}
+                </p>
               </Card>
             ))}
           </div>
         </div>
-      </Section>
-
-      <Section surface="muted" spacing="md">
-        <Card className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="max-w-xl space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              {service.cta.heading}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted">{service.cta.description}</p>
-          </div>
-          <Button href={service.cta.buttonHref} size="lg" className="shrink-0">
-            {service.cta.buttonLabel}
-          </Button>
-        </Card>
       </Section>
     </>
   );

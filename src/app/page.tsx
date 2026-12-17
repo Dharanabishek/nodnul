@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomeCharacterAnimator } from "@/components/home/HomeCharacterAnimator";
 import { Badge, Button, Section } from "@/components/ui";
-import { homeContent } from "@/content/home";
+import { homeContent } from "@/content/site";
 import { loadInlineArt } from "@/lib/art";
 import { CHARACTER_FILE, SCENE_FILES, SCENE_IDS } from "@/lib/character-ids";
 
@@ -70,6 +70,14 @@ export default function HomePage() {
           <p className="text-lg leading-relaxed text-muted sm:text-xl">
             {hello.subheading}
           </p>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Button href={hello.primaryCta.href}>
+              {hello.primaryCta.label}
+            </Button>
+            <Button href={hello.secondaryCta.href} variant="outline">
+              {hello.secondaryCta.label}
+            </Button>
+          </div>
         </div>
       </Section>
 
@@ -89,11 +97,16 @@ export default function HomePage() {
           <p className="text-base leading-relaxed text-muted sm:text-lg">
             {crams.subheading}
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button href={crams.primaryCta.href}>{crams.primaryCta.label}</Button>
-            <Button href={crams.secondaryCta.href} variant="outline">
-              {crams.secondaryCta.label}
-            </Button>
+          <div className="space-y-2 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button href={crams.primaryCta.href}>
+                {crams.primaryCta.label}
+              </Button>
+              <Button href={crams.secondaryCta.href} variant="outline">
+                {crams.secondaryCta.label}
+              </Button>
+            </div>
+            <p className="text-xs text-subtle">{crams.demoNote}</p>
           </div>
         </div>
       </Section>
@@ -156,19 +169,8 @@ export default function HomePage() {
           <p className="text-base leading-relaxed text-muted sm:text-lg">
             {contact.summary}
           </p>
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button href={contact.bookingCta.href}>
-              {contact.bookingCta.label}
-            </Button>
-            <p className="text-sm text-muted">
-              {contact.emailLabel}{" "}
-              <a
-                href={`mailto:${contact.email}`}
-                className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                {contact.email}
-              </a>
-            </p>
+          <div className="pt-2">
+            <Button href={contact.cta.href}>{contact.cta.label}</Button>
           </div>
         </div>
       </Section>

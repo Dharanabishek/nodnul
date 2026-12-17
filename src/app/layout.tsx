@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { PageGuide } from "@/components/character/PageGuide";
@@ -67,6 +68,26 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <PageGuide characterSvg={characterSvg} />
         </Suspense>
+        {/* TODO: Move Firebase config values to NEXT_PUBLIC_* env vars if desired */}
+        <Script id="firebase-analytics" type="module" strategy="afterInteractive">
+          {`
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+            import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+            const firebaseConfig = {
+              apiKey: "AIzaSyBY22vmS0hDF_SHVGF65Y6H_jxUiCOpk6c",
+              authDomain: "nodnul.firebaseapp.com",
+              projectId: "nodnul",
+              storageBucket: "nodnul.firebasestorage.app",
+              messagingSenderId: "659211723557",
+              appId: "1:659211723557:web:0bb369fa64ffd02889b0cc",
+              measurementId: "G-0QFK8RNEK1"
+            };
+
+            const app = initializeApp(firebaseConfig);
+            getAnalytics(app);
+          `}
+        </Script>
       </body>
     </html>
   );
