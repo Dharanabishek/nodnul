@@ -38,7 +38,7 @@ Configure these in `.env.local` for local development and in Vercel Project Sett
 | `RESEND_API_KEY` | Yes (for email delivery) | API key from [Resend](https://resend.com) used by `src/lib/email.ts` to send contact and waitlist notifications. |
 | `CONTACT_TO_EMAIL` | Yes (for email delivery) | Destination inbox that receives `/api/contact` submissions. |
 | `CONTACT_FROM_EMAIL` | Optional | Verified sender address in Resend (defaults to `onboarding@resend.dev` if unset). |
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical production URL (e.g. `https://nodnul.com`), used for `metadataBase`, `sitemap.xml`, and `robots.txt`. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical production URL (e.g. `https://nodnul.tech`), used for `metadataBase`, `sitemap.xml`, and `robots.txt`. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes (for auth & DB) | Project URL from your dedicated Nodnul Supabase project. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes (for auth & DB) | Public anon key from your dedicated Nodnul Supabase project. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes (server-only) | Service role key used only on the server (`src/lib/supabase/server.ts`) for `/api/contact` writes. **Never** expose this in client components or `NEXT_PUBLIC_*` variables. |

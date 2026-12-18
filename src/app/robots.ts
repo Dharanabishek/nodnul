@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // TODO: Set NEXT_PUBLIC_SITE_URL in production environment variables
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://nodnul.com").replace(
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://nodnul.tech").replace(
   /\/$/,
   ""
 );

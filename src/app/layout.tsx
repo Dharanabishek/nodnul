@@ -23,10 +23,13 @@ const geistMono = Geist_Mono({
 });
 
 // TODO: Set NEXT_PUBLIC_SITE_URL in production environment variables
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nodnul.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nodnul.tech";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: siteContent.metadata.title,
     template: "%s | NodNul",
@@ -34,6 +37,7 @@ export const metadata: Metadata = {
   description: siteContent.metadata.description,
   openGraph: {
     type: "website",
+    url: siteUrl,
     title: siteContent.metadata.title,
     description: siteContent.metadata.description,
     siteName: siteContent.brand.name,
