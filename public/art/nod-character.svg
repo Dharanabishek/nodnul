@@ -79,12 +79,16 @@
 
     <g id="nod-pose-knock" style="display:none">
       <g id="nod-pose-knock-door">
-        <rect x="492" y="210" width="92" height="360" rx="16" fill="var(--c-lavender)" stroke="var(--c-purple)" stroke-width="6" />
-        <rect x="510" y="236" width="56" height="120" rx="8" fill="var(--c-white)" />
-        <circle cx="512" cy="400" r="9" fill="var(--c-amber)" />
+        <rect x="468" y="196" width="124" height="600" rx="14" fill="var(--c-ink)" />
+        <rect x="482" y="210" width="106" height="574" rx="8" fill="var(--c-lavender)" />
+        <rect x="498" y="236" width="74" height="190" rx="8" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="4" />
+        <rect x="498" y="510" width="74" height="230" rx="8" fill="var(--c-white)" stroke="var(--c-purple)" stroke-width="4" />
+        <circle cx="504" cy="466" r="12" fill="var(--c-amber)" />
+        <circle cx="504" cy="466" r="4" fill="var(--c-ink)" />
+        <rect x="456" y="784" width="140" height="14" rx="7" fill="var(--c-muted)" />
       </g>
-      <path id="nod-pose-knock-arm" d="M 385 342 L 474 378" fill="none" stroke="var(--c-purple)" stroke-width="40" stroke-linecap="round" />
-      <circle id="nod-pose-knock-hand" cx="484" cy="382" r="20" fill="var(--c-skin)" />
+      <path id="nod-pose-knock-arm" d="M 385 342 L 466 378" fill="none" stroke="var(--c-purple)" stroke-width="40" stroke-linecap="round" />
+      <circle id="nod-pose-knock-hand" cx="474" cy="382" r="20" fill="var(--c-skin)" />
     </g>
 
     <g id="nod-pose-toolbox" style="display:none">

@@ -48,7 +48,7 @@ export function Section({
         </div>
       ) : null}
       <div
-        className={`${background ? "relative z-10 " : ""}mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${containerClassName}`.trim()}
+        className={`${background ? "relative z-10 " : ""}mx-auto w-full max-w-[84rem] px-5 sm:px-6 lg:px-8 ${containerClassName}`.trim()}
       >
         {children}
       </div>

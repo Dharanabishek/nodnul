@@ -108,7 +108,7 @@ export function CharacterPreviewClient({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[84rem] px-5 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-6">
         <div>
           <span className="inline-block rounded-full bg-[#F6F1FA] px-3 py-1 text-xs font-semibold text-[#4C2365]">

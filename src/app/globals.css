@@ -56,10 +56,26 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.scene-section {
+  min-height: 70vh;
+  min-height: 70svh;
+}
+
+@media (min-width: 1024px) {
+  .scene-section {
+    min-height: 82vh;
+    min-height: 82svh;
+  }
 }

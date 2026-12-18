@@ -22,15 +22,28 @@ export default function ServicesPage() {
   return (
     <>
       <Section spacing="lg">
-        <div className="max-w-3xl space-y-5">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {overview.heading}
-          </h1>
-          <p className="text-lg leading-relaxed text-muted">{overview.intro}</p>
-          <div className="pt-2">
-            <Button href={overview.primaryCta.href} size="lg">
-              {overview.primaryCta.label}
-            </Button>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-7">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {overview.heading}
+            </h1>
+            <p className="text-lg leading-relaxed text-muted">{overview.intro}</p>
+            <div className="pt-2">
+              <Button href={overview.primaryCta.href} size="lg">
+                {overview.primaryCta.label}
+              </Button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="aspect-[10/9] overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/art/scene-services.svg"
+                alt="NodNul services workbench illustration"
+                className="h-full w-full object-cover object-right"
+              />
+            </div>
           </div>
         </div>
       </Section>

@@ -8,8 +8,7 @@ export const authContent = {
       description: "Create a Nodnul account to manage your service requests.",
     },
     heading: "Create your account",
-    subheading:
-      "Sign up to submit and track website, mobile app, or automation requests.",
+    subheading: "Create your NodNul account.",
     fullNameLabel: "Full name",
     fullNamePlaceholder: "Enter your name",
     companyLabel: "Company (optional)",

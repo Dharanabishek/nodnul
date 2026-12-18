@@ -27,14 +27,14 @@ export default function HomePage() {
   const { hello, crams, reache, services, contact } = homeContent.scenes;
 
   const characterSvg = loadInlineArt(CHARACTER_FILE, {
-    className: "h-full w-full",
+    className: "block h-full w-full",
   });
 
   const sceneMarkupById = Object.fromEntries(
     SCENE_FILES.map((scene) => [
       scene.id,
       loadInlineArt(scene.path, {
-        className: "h-full w-full",
+        className: "block h-full w-full",
         preserveAspectRatio: "xMidYMid slice",
       }),
     ])
@@ -60,7 +60,7 @@ export default function HomePage() {
         id={hello.id}
         data-scene={hello.id}
         spacing="lg"
-        className="flex min-h-[70vh] items-center lg:min-h-[82vh]"
+        className="scene-section flex items-center"
         background={renderSceneBackground(sceneMarkupById[SCENE_IDS.hello])}
       >
         <div className="max-w-xl space-y-5">
@@ -86,7 +86,7 @@ export default function HomePage() {
         data-scene={crams.id}
         surface="muted"
         spacing="lg"
-        className="flex min-h-[70vh] items-center lg:min-h-[82vh]"
+        className="scene-section flex items-center"
         background={renderSceneBackground(sceneMarkupById[SCENE_IDS.crams])}
       >
         <div className="max-w-xl space-y-5">
@@ -115,7 +115,7 @@ export default function HomePage() {
         id={reache.id}
         data-scene={reache.id}
         spacing="lg"
-        className="flex min-h-[70vh] items-center lg:min-h-[82vh]"
+        className="scene-section flex items-center"
         background={renderSceneBackground(sceneMarkupById[SCENE_IDS.reache])}
       >
         <div className="max-w-xl space-y-5">
@@ -127,7 +127,7 @@ export default function HomePage() {
             {reache.subheading}
           </p>
           <div className="pt-2">
-            <Button href={reache.cta.href} variant="secondary">
+            <Button href={reache.cta.href}>
               {reache.cta.label}
             </Button>
           </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
         data-scene={services.id}
         surface="muted"
         spacing="lg"
-        className="flex min-h-[70vh] items-center lg:min-h-[82vh]"
+        className="scene-section flex items-center"
         background={renderSceneBackground(sceneMarkupById[SCENE_IDS.services])}
       >
         <div className="max-w-xl space-y-5">
@@ -159,7 +159,7 @@ export default function HomePage() {
         id={contact.id}
         data-scene={contact.id}
         spacing="lg"
-        className="flex min-h-[70vh] items-center lg:min-h-[82vh]"
+        className="scene-section flex items-center"
         background={renderSceneBackground(sceneMarkupById[SCENE_IDS.contact])}
       >
         <div className="max-w-xl space-y-5">

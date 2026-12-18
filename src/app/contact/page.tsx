@@ -22,21 +22,23 @@ export default function ContactPage() {
 
   return (
     <Section spacing="lg">
-      <div className="max-w-2xl space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {contactContent.heading}
-        </h1>
-        <p className="text-base leading-relaxed text-muted sm:text-lg">
-          {contactContent.subheading}
-        </p>
-      </div>
+      <div className="grid gap-8 lg:grid-cols-3 lg:items-start">
+        <div className="space-y-8 lg:col-span-2">
+          <div className="space-y-3">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {contactContent.heading}
+            </h1>
+            <p className="text-base leading-relaxed text-muted sm:text-lg">
+              {contactContent.subheading}
+            </p>
+          </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
-            <ContactForm />
-          </Suspense>
-        </Card>
+          <Card>
+            <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
+              <ContactForm />
+            </Suspense>
+          </Card>
+        </div>
 
         {hasDirectDetails ? (
           <div className="space-y-6">

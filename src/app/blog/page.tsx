@@ -34,14 +34,18 @@ export default function BlogIndexPage() {
           {posts.map((post) => (
             <Card key={post.slug} className="flex flex-col justify-between space-y-5">
               <div className="space-y-2.5">
-                {post.date && (
+                {post.date ? (
                   <time
                     dateTime={post.date}
                     className="block text-xs font-medium text-subtle"
                   >
                     {formatPostDate(post.date)}
                   </time>
-                )}
+                ) : post.status ? (
+                  <span className="block text-xs font-medium text-subtle">
+                    {post.status}
+                  </span>
+                ) : null}
                 <h2 className="text-xl font-semibold tracking-tight text-foreground">
                   <Link
                     href={`/blog/${post.slug}`}

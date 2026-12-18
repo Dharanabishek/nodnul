@@ -8,6 +8,7 @@ export interface BlogPostMeta {
   slug: string;
   title: string;
   date: string;
+  status?: string;
   description: string;
 }
 
@@ -25,6 +26,7 @@ function parsePostFile(fileName: string): BlogPost {
     slug,
     title: typeof data.title === "string" ? data.title : slug,
     date: typeof data.date === "string" ? data.date : "",
+    status: typeof data.status === "string" ? data.status : undefined,
     description: typeof data.description === "string" ? data.description : "",
     content,
   };
@@ -44,8 +46,8 @@ export function getAllPosts(): BlogPostMeta[] {
 
   return files
     .map((file) => {
-      const { slug, title, date, description } = parsePostFile(file);
-      return { slug, title, date, description };
+      const { slug, title, date, status, description } = parsePostFile(file);
+      return { slug, title, date, status, description };
     })
     .sort((a, b) => b.date.localeCompare(a.date));
 }

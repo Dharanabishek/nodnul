@@ -13,7 +13,6 @@
   <!-- TODO: Adjust door/envelopes if Reache section copy layout changes -->
   <!-- Light lavender backdrop (left half kept open for headline text) -->
   <rect x="0" y="0" width="1920" height="1080" fill="var(--c-lavender)" />
-  <rect x="0" y="880" width="1920" height="200" fill="var(--c-white)" />
 
   <!-- Locked door on the right half -->
   <g id="reache-door">

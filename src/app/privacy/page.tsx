@@ -19,11 +19,15 @@ export default function PrivacyPage() {
       {/* TODO: Replace draft privacy copy in src/content/site.ts after legal review */}
       <div className="mx-auto max-w-3xl space-y-8">
         <div className="space-y-4 border-b border-border pb-6">
-          <Badge variant="outline">{legalContent.draftBadge}</Badge>
+          {legalContent.draftBadge ? (
+            <Badge variant="outline">{legalContent.draftBadge}</Badge>
+          ) : null}
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {privacy.title}
           </h1>
-          <p className="text-sm text-subtle">{legalContent.lastUpdatedLabel}</p>
+          {legalContent.lastUpdatedLabel ? (
+            <p className="text-sm text-subtle">{legalContent.lastUpdatedLabel}</p>
+          ) : null}
           <p className="text-base leading-relaxed text-muted">{privacy.intro}</p>
         </div>
 

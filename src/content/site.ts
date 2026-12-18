@@ -65,6 +65,15 @@ export const siteContent = {
     },
   },
   footer: {
+    companyLabel: "Company",
+    navLinks: [
+      { label: "Products", href: "/products" },
+      { label: "Services", href: "/services" },
+      { label: "Blog", href: "/blog" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Log in", href: "/login" },
+    ],
     productsLabel: "Products",
     productLinks: [
       { label: "CRAMS", href: "https://crams.tech", external: true },
@@ -75,15 +84,14 @@ export const siteContent = {
       },
       { label: "Reache", href: "/products/reache", external: false },
     ],
-    // TODO: Add final public contact email address when ready
-    contactEmail: "",
+    contactEmail: "info@nodnul.tech",
     contactLabel: "Contact",
     location: "Madurai, India",
     legalLinks: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],
-    legalDraftNote: "Draft, needs review",
+    legalDraftNote: "",
     copyright: `© ${new Date().getFullYear()} NodNul. All rights reserved.`,
   },
 } as const;
@@ -245,21 +253,45 @@ export const productsContent = {
     },
     notAvailableYet: {
       heading: "Not available yet",
-      body: "Publishing directly to platforms (for now you copy and paste).",
+      body: "Direct publishing to social platforms is not built in yet.",
+      workflowNote:
+        "For now, you draft a post around a tracked link in CRAMS, then copy and paste it on the platform you choose.",
     },
     pricing: {
       heading: "Pricing",
       subtitle: "One-time passes, no auto-debit.",
       plans: [
-        { name: "Free", price: "Rs 0", period: "" },
-        { name: "Starter", price: "Rs 249", period: "per 30 days" },
-        { name: "Pro", price: "Rs 415", period: "per 30 days" },
+        {
+          name: "Free",
+          price: "Rs 0",
+          usdApprox: "$0",
+          period: "No time limit",
+          summary: "Track links and attributed signups across your channels.",
+        },
+        {
+          name: "Starter",
+          price: "Rs 249",
+          usdApprox: "~$3 USD",
+          period: "per 30 days",
+          summary: "One-time pass with no auto-debit.",
+        },
+        {
+          name: "Pro",
+          price: "Rs 415",
+          usdApprox: "~$5 USD",
+          period: "per 30 days",
+          summary: "One-time pass with no auto-debit. Includes CSV data export.",
+        },
       ],
       cta: {
         label: "See full pricing",
         href: "https://crams.tech/pricing",
       },
       note: "Prices are set on crams.tech and may change.",
+    },
+    closingCta: {
+      heading: "Ready to test your channels?",
+      subheading: "Start free or explore the live demo with sample data.",
     },
     // TODO: Add screenshot paths under /public/screenshots/ when available
     screenshots: [] as readonly { src: string; alt: string }[],
@@ -291,11 +323,15 @@ export const productsContent = {
       items: [
         {
           title: "Email outreach",
-          status: "",
+          status: "In beta",
+          description:
+            "Plan and send outbound email campaigns with consent and unsubscribe handling.",
         },
         {
-          title: "LinkedIn outreach (to be confirmed)",
-          status: "Planned",
+          title: "LinkedIn outreach",
+          status: "In beta",
+          description:
+            "Plan and track LinkedIn outreach alongside your email campaigns.",
         },
       ],
     },
@@ -309,8 +345,7 @@ export const productsContent = {
         "We will email you about the Reache beta and launch. You can unsubscribe at any time.",
       emailLabel: "Email",
       emailPlaceholder: "you@company.com",
-      consentLabel:
-        "We will email you about the Reache beta and launch. You can unsubscribe at any time.",
+      consentLabel: "Yes, email me about the Reache beta and launch.",
       submitLabel: "Join the waitlist",
     },
   },
@@ -383,6 +418,28 @@ export const servicesContent = {
           description: "You get the repository, docs, and clean ownership.",
         },
       ],
+      whatYouGet: {
+        heading: "What you get",
+        items: [
+          "Responsive Next.js website built for your product or service",
+          "Contact, waitlist, or account/auth flows if your site needs them",
+          "Metadata, Open Graph tags, sitemap, and robots.txt setup",
+          "Full repository, documentation, and clean ownership at handover",
+        ],
+      },
+      fit: {
+        goodFitTitle: "Good fit if",
+        goodFitItems: [
+          "You want a fast, clean marketing site without bloated templates",
+          "You need custom forms or a simple Supabase-backed flow",
+          "You want code your team can own and maintain",
+        ],
+        notFitTitle: "Not a fit if",
+        notFitItems: [
+          "You need a large multi-vendor marketplace or custom enterprise ERP",
+          "You want ongoing content marketing or paid ad management",
+        ],
+      },
       cta: {
         label: "Request a quote",
         href: "/contact?topic=website",
@@ -401,6 +458,18 @@ export const servicesContent = {
       badgeVariant: "neutral" as const,
       summary:
         "Planned. Tell us what you need and we will tell you honestly whether we can help.",
+      whatToInclude: {
+        heading: "What to include in your message",
+        items: [
+          "Target platform (iOS, Android, or both)",
+          "The core workflow or screens you need",
+          "Your rough timeline and stage",
+        ],
+      },
+      howWeRespond: {
+        heading: "How we respond",
+        body: "We review every note ourselves and reply within 1 business day (IST) with an honest answer on whether we can take it on now or when it fits our schedule.",
+      },
       cta: {
         label: "Ask about it",
         href: "/contact?topic=mobile-app",
@@ -419,6 +488,18 @@ export const servicesContent = {
       badgeVariant: "neutral" as const,
       summary:
         "Planned. Tell us what you need and we will tell you honestly whether we can help.",
+      whatToInclude: {
+        heading: "What to include in your message",
+        items: [
+          "The tools or steps you want to connect",
+          "What triggers the workflow and where it breaks today",
+          "Your rough timeline and expected volume",
+        ],
+      },
+      howWeRespond: {
+        heading: "How we respond",
+        body: "We review every note ourselves and reply within 1 business day (IST) with an honest answer on whether we can build it now or when it fits our schedule.",
+      },
       cta: {
         label: "Ask about it",
         href: "/contact?topic=automation",
@@ -513,8 +594,7 @@ export const contactContent = {
   direct: {
     heading: "Direct details",
     emailLabel: "Email",
-    // TODO: Add final public contact email address when ready
-    email: "",
+    email: "info@nodnul.tech",
     phoneLabel: "Phone",
     // TODO: Add final public phone number when ready
     phone: "",
@@ -554,8 +634,8 @@ export const blogContent = {
 } as const;
 
 export const legalContent = {
-  draftBadge: "Draft, needs review",
-  lastUpdatedLabel: "Draft, needs review",
+  draftBadge: "",
+  lastUpdatedLabel: "",
   privacy: {
     metadata: {
       title: "Privacy Policy",

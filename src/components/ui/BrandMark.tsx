@@ -7,9 +7,7 @@ export interface BrandMarkProps {
 }
 
 /**
- * NodNul brand lockup with the logo mark and site name in separate spans.
- * Uses a light translucent backing on the logo span so the purple transparent SVG
- * remains legible on both light and dark surfaces.
+ * NodNul brand lockup with the transparent logo mark and site name in separate spans.
  */
 export function BrandMark({ priority = false, size = "md" }: BrandMarkProps) {
   const imageClass = size === "sm" ? "h-6 w-auto" : "h-7 w-auto";
@@ -20,7 +18,7 @@ export function BrandMark({ priority = false, size = "md" }: BrandMarkProps) {
 
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white/95 p-1 ring-1 ring-black/5">
+      <span className="inline-flex shrink-0 items-center justify-center">
         <Image
           src={siteContent.brand.logoSrc}
           alt=""

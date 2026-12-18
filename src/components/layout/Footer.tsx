@@ -10,12 +10,12 @@ const FOOTER_LINK_CLASSES =
  * legal links, and copyright.
  */
 export function Footer() {
-  const { footer, brand, nav, a11y } = siteContent;
+  const { footer, brand, a11y } = siteContent;
   const hasContactEmail = footer.contactEmail.trim().length > 0;
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[84rem] px-5 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-2">
             <Link
@@ -33,7 +33,10 @@ export function Footer() {
             aria-label={a11y.footerNavigation}
             className="flex flex-col gap-2.5"
           >
-            {nav.links.map((item) => (
+            <span className="text-xs font-semibold uppercase tracking-wider text-subtle">
+              {footer.companyLabel}
+            </span>
+            {footer.navLinks.map((item) => (
               <Link key={item.href} href={item.href} className={FOOTER_LINK_CLASSES}>
                 {item.label}
               </Link>
@@ -86,9 +89,11 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
-            <span className="text-xs text-subtle">
-              ({footer.legalDraftNote})
-            </span>
+            {footer.legalDraftNote ? (
+              <span className="text-xs text-subtle">
+                ({footer.legalDraftNote})
+              </span>
+            ) : null}
           </div>
         </div>
       </div>

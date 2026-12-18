@@ -126,11 +126,13 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
             >
               {postCopy.backToBlogLabel}
             </Link>
-            {post.date && (
+            {post.date ? (
               <time dateTime={post.date} className="block text-sm text-subtle">
                 {formatPostDate(post.date)}
               </time>
-            )}
+            ) : post.status ? (
+              <span className="block text-sm text-subtle">{post.status}</span>
+            ) : null}
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {post.title}
             </h1>

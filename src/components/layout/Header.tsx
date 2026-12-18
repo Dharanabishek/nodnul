@@ -87,7 +87,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label="Nodnul home"
@@ -169,7 +169,7 @@ export function Header() {
       {mobileMenuOpen ? (
         <div
           id="mobile-navigation"
-          className="border-t border-border bg-background px-4 py-4 md:hidden"
+          className="border-t border-border bg-background px-5 py-4 sm:px-6 md:hidden"
         >
           <nav
             aria-label={siteContent.a11y.mainNavigation}

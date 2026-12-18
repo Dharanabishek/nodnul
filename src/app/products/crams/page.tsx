@@ -17,24 +17,37 @@ export default function CramsPage() {
   return (
     <>
       <Section spacing="lg">
-        <div className="max-w-3xl space-y-5">
-          <Badge variant="primary">{crams.badge}</Badge>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {crams.heading}
-          </h1>
-          <p className="text-lg leading-relaxed text-muted sm:text-xl">
-            {crams.tagline}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button href={crams.primaryCta.href}>{crams.primaryCta.label}</Button>
-            <Button href={crams.links.demo.href} variant="outline">
-              {crams.links.demo.label}
-            </Button>
-            <Button href={crams.links.login.href} variant="ghost">
-              {crams.links.login.label}
-            </Button>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-7">
+            <Badge variant="primary">{crams.badge}</Badge>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {crams.heading}
+            </h1>
+            <p className="text-lg leading-relaxed text-muted sm:text-xl">
+              {crams.tagline}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Button href={crams.primaryCta.href}>{crams.primaryCta.label}</Button>
+              <Button href={crams.links.demo.href} variant="outline">
+                {crams.links.demo.label}
+              </Button>
+              <Button href={crams.links.login.href} variant="ghost">
+                {crams.links.login.label}
+              </Button>
+            </div>
+            <p className="text-xs text-subtle">{crams.links.demoNote}</p>
           </div>
-          <p className="text-xs text-subtle">{crams.links.demoNote}</p>
+
+          <div className="lg:col-span-5">
+            <div className="aspect-[10/9] overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/art/scene-crams.svg"
+                alt="CRAMS channel tracking overview illustration"
+                className="h-full w-full object-cover object-right"
+              />
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -98,6 +111,9 @@ export default function CramsPage() {
             <p className="text-sm leading-relaxed text-muted">
               {crams.notAvailableYet.body}
             </p>
+            <p className="text-sm leading-relaxed text-muted">
+              {crams.notAvailableYet.workflowNote}
+            </p>
           </Card>
         </div>
       </Section>
@@ -115,16 +131,26 @@ export default function CramsPage() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             {crams.pricing.plans.map((plan) => (
-              <Card key={plan.name} className="space-y-1.5">
-                <h3 className="text-base font-semibold text-foreground">
-                  {plan.name}
-                </h3>
-                <p className="text-2xl font-bold tracking-tight text-foreground">
-                  {plan.price}
+              <Card key={plan.name} className="flex flex-col justify-between space-y-3">
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-semibold text-foreground">
+                    {plan.name}
+                  </h3>
+                  <div className="flex items-baseline gap-2">
+                    <p className="text-2xl font-bold tracking-tight text-foreground">
+                      {plan.price}
+                    </p>
+                    <span className="text-xs font-medium text-muted">
+                      ({plan.usdApprox})
+                    </span>
+                  </div>
+                  {plan.period ? (
+                    <p className="text-xs text-subtle">{plan.period}</p>
+                  ) : null}
+                </div>
+                <p className="border-t border-border pt-3 text-sm leading-relaxed text-muted">
+                  {plan.summary}
                 </p>
-                {plan.period ? (
-                  <p className="text-xs text-subtle">{plan.period}</p>
-                ) : null}
               </Card>
             ))}
           </div>
@@ -134,6 +160,23 @@ export default function CramsPage() {
               {crams.pricing.cta.label}
             </Button>
             <p className="text-xs text-subtle">{crams.pricing.note}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section surface="muted" spacing="md">
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              {crams.closingCta.heading}
+            </h2>
+            <p className="text-sm text-muted">{crams.closingCta.subheading}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href={crams.primaryCta.href}>{crams.primaryCta.label}</Button>
+            <Button href={crams.links.demo.href} variant="outline">
+              {crams.links.demo.label}
+            </Button>
           </div>
         </div>
       </Section>

@@ -16,13 +16,28 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <Section spacing="lg">
-      <div className="max-w-2xl space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {overview.heading}
-        </h1>
-        <p className="text-base leading-relaxed text-muted sm:text-lg">
-          {overview.subheading}
-        </p>
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="space-y-4 lg:col-span-7">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {overview.heading}
+          </h1>
+          <p className="text-base leading-relaxed text-muted sm:text-lg">
+            {overview.subheading}
+          </p>
+        </div>
+        <Card variant="muted" className="space-y-3 lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-subtle">
+            At a glance
+          </p>
+          <ul className="space-y-2 text-sm text-foreground">
+            {overview.items.map((product) => (
+              <li key={product.slug} className="flex items-center justify-between gap-3">
+                <span className="font-medium">{product.name}</span>
+                <Badge variant={product.badgeVariant}>{product.status}</Badge>
+              </li>
+            ))}
+          </ul>
+        </Card>
       </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
