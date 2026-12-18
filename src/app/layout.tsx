@@ -73,7 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PageGuide characterSvg={characterSvg} />
         </Suspense>
         {/* TODO: Move Firebase config values to NEXT_PUBLIC_* env vars if desired */}
-        <Script id="firebase-analytics" type="module" strategy="afterInteractive">
+        <Script id="firebase-analytics" type="module" strategy="lazyOnload">
           {`
             import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
             import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
